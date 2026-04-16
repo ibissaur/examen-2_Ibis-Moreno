@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<TabPane prefHeight="215.0" prefWidth="600.0"
+         tabClosingPolicy="UNAVAILABLE"
+         xmlns:fx="http://javafx.com/fxml/1"
+         xmlns="http://javafx.com/javafx/21"
+         fx:controller="co.edu.poli.examen2_Moreno.controlador.ControlFormSeguro">
+
+  <tabs>
+
+    <!-- 🔍 CONSULTAR -->
+    <Tab text="Consultar">
+      <content>
+        <AnchorPane prefHeight="180.0" prefWidth="200.0">
+          <children>
+
+            <TextField fx:id="txtSeguroConsulta"
+                       layoutX="127.0"
+                       layoutY="38.0"
+                       promptText="Número seguro" />
+
+            <Button fx:id="bttConsulta"
+                    layoutX="314.0"
+                    layoutY="38.0"
+                    onAction="#pressConsulta"
+                    prefWidth="144.0"
+                    text="Consultar" />
+
+            <TextArea fx:id="txtAreaResultado"
+                      layoutX="69.0"
+                      layoutY="78.0"
+                      prefHeight="76.0"
+                      prefWidth="462.0"
+                      editable="false" />
+
+          </children>
+        </AnchorPane>
+      </content>
+    </Tab>
+
+    <!-- ➕ CREAR -->
+    <Tab text="Crear">
+      <content>
+        <AnchorPane prefHeight="206.0" prefWidth="557.0">
+          <children>
+
+            <TextField fx:id="txtSeguroCrear"
+                       layoutX="46.0"
+                       layoutY="50.0"
+                       promptText="Número seguro" />
+
+            <DatePicker fx:id="datepk1"
+                        layoutX="225.0"
+                        layoutY="50.0"
+                        prefWidth="150.0" />
+
+            <ComboBox fx:id="cmbAsegurado"
+                      layoutX="408.0"
+                      layoutY="50.0"
+                      prefWidth="150.0"
+                      promptText="Asegurado" />
+
+            <RadioButton fx:id="radioVehiculo"
+                         layoutX="107.0"
+                         layoutY="125.0"
+                         text="Vehículo"
+                         selected="true">
+              <toggleGroup>
+                <ToggleGroup fx:id="tipo"/>
+              </toggleGroup>
+            </RadioButton>
+
+            <RadioButton fx:id="radioVida"
+                         layoutX="270.0"
+                         layoutY="125.0"
+                         text="Vida"
+                         toggleGroup="$tipo"/>
+
+            <Button fx:id="bttCreacion"
+                    layoutX="408.0"
+                    layoutY="121.0"
+                    onAction="#pressCreacion"
+                    prefWidth="150.0"
+                    text="Crear" />
+
+          </children>
+        </AnchorPane>
+      </content>
+    </Tab>
+
+  </tabs>
+</TabPane>
